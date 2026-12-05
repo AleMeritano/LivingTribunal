@@ -1,0 +1,7 @@
+{
+  "name": "living-tribunal",
+  "version": "0.1.0",
+  "description": "Un tribunale multi-agente per Claude Code: un giudice (Opus), accusa e difesa (Sonnet) e una giuria popolare di 6 o 12 giurati (Haiku) giudicano idee, proposte o lavori fatti 'oltre ogni ragionevole dubbio'.",
+  "license": "MIT",
+  "keywords": ["multi-agent", "review", "debate", "decision-making", "jury", "critique"]
+}

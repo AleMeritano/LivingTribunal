@@ -1,0 +1,13 @@
+{
+  "name": "living-tribunal",
+  "owner": {
+    "name": "AleMeritano"
+  },
+  "plugins": [
+    {
+      "name": "living-tribunal",
+      "source": "./",
+      "description": "Giudice (Opus), accusa e difesa (Sonnet), giuria di 6/12 giurati (Haiku): processa le tue idee oltre ogni ragionevole dubbio."
+    }
+  ]
+}
