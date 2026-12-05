@@ -1,6 +1,6 @@
 {
   "name": "living-tribunal",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "A multi-agent courtroom for Claude Code: an Opus judge, Sonnet prosecutor and defense, and a lay jury of 6 or 12 Haiku jurors put ideas, proposals or finished work on trial 'beyond reasonable doubt' and return a reasoned verdict with prioritized improvements.",
   "license": "MIT",
   "repository": "https://github.com/AleMeritano/LivingTribunal",

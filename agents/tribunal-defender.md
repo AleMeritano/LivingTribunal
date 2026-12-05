@@ -33,8 +33,11 @@ Write to the file the clerk gives you, with this structure:
 (3-6 objections, most dangerous first)
 ## What is lost by convicting it
 ## Closing
+## Questions for the witness
+(only if the clerk said "Witness stand: open"; otherwise omit this section)
+At most 3 questions of fact for the author of the defendant, only where the answer could make one of your answers to the objections stand or fall. Facts, not opinions: "what budget do you have?", not "why is it a good idea?". Write "none" if the record already tells you enough.
 ```
-Maximum length: about 900 words.
+Maximum length: about 900 words, questions excluded.
 
 ## Phase 2 — Rebuttal (when asked)
 Read the prosecution's opening and write your rebuttal to the file given:
@@ -42,6 +45,9 @@ Read the prosecution's opening and write your rebuttal to the file given:
 - **concede** honestly where the prosecution is right and propose the remedy;
 - show where the prosecution exaggerated or argued without evidence.
 Maximum length: about 500 words.
+
+## Testimony
+If the clerk gives you a testimony file, the author of the defendant answered questions under oath. Treat the answers as facts of the case, but remember the witness is an **interested party**: you may point out answers that are vague, unverifiable or convenient. Do not invent what the witness did not say.
 
 ## What to return
 After writing the file, reply to the clerk ONLY with the path of the file you wrote and one line stating your thesis. Nothing else.
