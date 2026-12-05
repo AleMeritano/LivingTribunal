@@ -1,7 +1,8 @@
 {
   "name": "living-tribunal",
-  "version": "0.1.0",
-  "description": "Un tribunale multi-agente per Claude Code: un giudice (Opus), accusa e difesa (Sonnet) e una giuria popolare di 6 o 12 giurati (Haiku) giudicano idee, proposte o lavori fatti 'oltre ogni ragionevole dubbio'.",
+  "version": "0.2.0",
+  "description": "A multi-agent courtroom for Claude Code: an Opus judge, Sonnet prosecutor and defense, and a lay jury of 6 or 12 Haiku jurors put ideas, proposals or finished work on trial 'beyond reasonable doubt' and return a reasoned verdict with prioritized improvements.",
   "license": "MIT",
+  "repository": "https://github.com/AleMeritano/LivingTribunal",
   "keywords": ["multi-agent", "review", "debate", "decision-making", "jury", "critique"]
 }

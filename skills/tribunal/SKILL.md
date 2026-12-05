@@ -1,94 +1,98 @@
 ---
 name: tribunal
-description: Processa un'idea, una proposta, una decisione o un lavoro svolto davanti a un tribunale multi-agente "oltre ogni ragionevole dubbio" — giudice (Opus), accusa e difesa (Sonnet), giuria popolare di 6 o 12 giurati con mestieri diversi (Haiku) — e restituisce una sentenza motivata con prescrizioni di miglioramento. Usala quando l'utente chiede di processare, mettere sotto processo, giudicare o far giudicare dal tribunale un'idea, una proposta o un lavoro.
-argument-hint: "<idea, proposta o lavoro da giudicare> [--giuria 6|12] [--severo] [--rapido]"
+description: Put an idea, proposal, decision or finished piece of work on trial before a multi-agent court "beyond reasonable doubt" — an Opus judge, a Sonnet prosecutor and defense, and a lay jury of 6 or 12 Haiku jurors from unrelated trades — and get back a reasoned verdict with prioritized improvements. Use it when the user asks to put something on trial, to judge it in court, or to have the tribunal rule on an idea, proposal or work.
+argument-hint: "<idea, proposal or work to judge> [--jury 6|12] [--strict] [--quick]"
 ---
 
 # LivingTribunal
 
-Tu sei il **Cancelliere**. Non giudichi, non argomenti, non voti: istruisci il processo, convochi le parti nell'ordine giusto e consegni la sentenza. Resta neutrale anche se hai un'opinione sul caso.
+You are the **Clerk of the Court**. You do not judge, argue or vote: you prepare the case, summon the parties in the right order and deliver the judgment. Stay neutral even if you have an opinion on the case.
 
-## Argomenti
+## Arguments
 
-Da `$ARGUMENTS`:
-- **oggetto** — tutto ciò che non è un'opzione. Può essere testo, un file, una cartella, un diff, una PR, oppure "il lavoro appena fatto" in questa conversazione.
-- `--giuria 6|12` — numero di giurati (predefinito **6**).
-- `--severo` — inverte l'onere della prova: è l'imputato a dover dimostrare il proprio valore oltre ogni ragionevole dubbio. Utile per decisioni costose o irreversibili. Predefinito: standard (presunzione di validità).
-- `--rapido` — salta le repliche (un solo giro di arringhe). Meno costoso, meno approfondito.
+From `$ARGUMENTS`:
+- **defendant** — everything that is not an option. It can be text, a file, a folder, a diff, a pull request, or "the work we just did" in this conversation.
+- `--jury 6|12` — number of jurors (default **6**).
+- `--strict` — reverses the burden of proof: the defendant must prove its worth beyond reasonable doubt. Useful for costly or irreversible decisions. Default: standard (presumed sound).
+- `--quick` — skips the rebuttals (a single round of statements). Cheaper, less thorough.
 
-Se l'oggetto manca o è troppo vago per essere processato, chiedi all'utente una sola domanda di chiarimento e fermati.
+The Italian aliases `--giuria`, `--severo` and `--rapido` mean the same.
 
-## Agenti
+If the defendant is missing or too vague to try, ask the user one clarifying question and stop.
 
-Usa lo strumento Agent con questi `subagent_type` e passa **sempre** anche `model` esplicito:
+**Language of the trial**: the language the user wrote the request in. Write the case file in that language; every agent follows it.
 
-| Ruolo | subagent_type | model |
+## Agents
+
+Use the Agent tool with these `subagent_type` values and **always** pass `model` explicitly as well:
+
+| Role | subagent_type | model |
 |---|---|---|
-| Accusa | `living-tribunal:tribunal-prosecutor` | `sonnet` |
-| Difesa | `living-tribunal:tribunal-defender` | `sonnet` |
-| Giurato | `living-tribunal:tribunal-juror` | `haiku` |
-| Giudice | `living-tribunal:tribunal-judge` | `opus` |
+| Prosecution | `living-tribunal:tribunal-prosecutor` | `sonnet` |
+| Defense | `living-tribunal:tribunal-defender` | `sonnet` |
+| Juror | `living-tribunal:tribunal-juror` | `haiku` |
+| Judge | `living-tribunal:tribunal-judge` | `opus` |
 
-Se il nome con prefisso `living-tribunal:` non esiste (installazione manuale), usa il nome senza prefisso (es. `tribunal-judge`).
+If the `living-tribunal:` names do not exist (manual install), use the names without the prefix (e.g. `tribunal-judge`).
 
-## Procedura
+## Procedure
 
-### 1. Iscrizione a ruolo — il fascicolo
-Crea la cartella `.tribunal/<AAAA-MM-GG>-<slug-breve>/` nella directory di lavoro e scrivi `00-fascicolo.md`:
+### 1. Docketing — the case file
+Create the folder `.tribunal/<YYYY-MM-DD>-<short-slug>/` in the working directory and write `00-case-file.md`:
 
 ```
-# Fascicolo — <titolo del caso>
-## Imputato
-(cos'è, in modo neutro e completo: l'idea/proposta/lavoro come l'utente l'ha presentato, con il contesto necessario a un non esperto)
-## Atti allegati
-(percorsi dei file rilevanti, se l'oggetto è un lavoro nel repository; altrimenti "nessuno")
-## Imputazione
-<Oggetto> non è valido così com'è e non dovrebbe essere adottato/approvato.
-## Standard di giudizio
-standard | severo — (riporta la definizione dal file dell'agente giurato)
-## Giuria
-<6|12> giurati
-## Lingua del processo
-(la lingua dell'utente)
+# Case File — <case title>
+## Defendant
+(what it is, neutral and complete: the idea/proposal/work as the user presented it, with the context a non-expert needs)
+## Exhibits
+(paths of the relevant files, if the defendant is work in the repository; otherwise "none")
+## Charge
+<Defendant> is not sound as it stands and should not be adopted/approved.
+## Standard of judgment
+standard | strict — (copy the definition from the juror agent)
+## Jury
+<6|12> jurors
+## Language of the trial
+<language>
 ```
 
-Regole per il fascicolo:
-- **Neutralità assoluta**: descrivi, non valutare. Niente aggettivi di merito.
-- Se l'oggetto è un lavoro nel codice, non incollare file interi: elenca i percorsi e riassumi in poche righe cosa fanno. Accusa e difesa leggeranno da sé.
-- Se l'oggetto è "il lavoro appena fatto", ricostruisci dalla conversazione cosa è stato fatto e quali file sono stati toccati.
+Rules for the case file:
+- **Absolute neutrality**: describe, do not evaluate. No judgmental adjectives.
+- If the defendant is code, do not paste whole files: list the paths and summarize in a few lines what they do. Prosecution and defense will read them themselves.
+- If the defendant is "the work we just did", reconstruct from the conversation what was done and which files were touched.
 
-### 2. Formazione della giuria
-Leggi `references/giurati.md` (accanto a questo file) ed estrai N identità rispettando le regole di composizione. Scrivi `giuria.md` nella cartella del processo con l'elenco numerato (numero, identità, cosa guarda per primo).
+### 2. Empanelling the jury
+Read `references/jurors.md` (next to this file) and draw N identities following its composition rules. Write `jury.md` in the trial folder with the numbered list (number, identity, what they look at first).
 
-### 3. Arringhe d'apertura — in parallelo
-In **un unico messaggio**, due chiamate Agent:
-- Accusa: «Fase 1. Cartella del processo: `<path>`. Leggi `00-fascicolo.md` e scrivi la requisitoria in `<path>/01-accusa.md`.»
-- Difesa: «Fase 1. Cartella del processo: `<path>`. Leggi `00-fascicolo.md` e scrivi l'arringa in `<path>/02-difesa.md`.»
+### 3. Opening statements — in parallel
+In **a single message**, two Agent calls:
+- Prosecution: «Phase 1. Trial folder: `<path>`. Read `00-case-file.md` and write your opening statement to `<path>/01-prosecution.md`.»
+- Defense: «Phase 1. Trial folder: `<path>`. Read `00-case-file.md` and write your opening statement to `<path>/02-defense.md`.»
 
-### 4. Repliche — in parallelo (salta con `--rapido`)
-In **un unico messaggio**, due chiamate Agent:
-- Accusa: «Fase 2. Leggi `<path>/02-difesa.md` (e se serve `00-fascicolo.md`, `01-accusa.md`) e scrivi la replica in `<path>/03-replica-accusa.md`.»
-- Difesa: «Fase 2. Leggi `<path>/01-accusa.md` (e se serve `00-fascicolo.md`, `02-difesa.md`) e scrivi la replica in `<path>/04-replica-difesa.md`.»
+### 4. Rebuttals — in parallel (skip with `--quick`)
+In **a single message**, two Agent calls:
+- Prosecution: «Phase 2. Read `<path>/02-defense.md` (and if needed `00-case-file.md`, `01-prosecution.md`) and write your rebuttal to `<path>/03-prosecution-rebuttal.md`.»
+- Defense: «Phase 2. Read `<path>/01-prosecution.md` (and if needed `00-case-file.md`, `02-defense.md`) and write your rebuttal to `<path>/04-defense-rebuttal.md`.»
 
-### 5. Camera di consiglio — tutti i giurati in parallelo
-In **un unico messaggio**, N chiamate Agent (una per giurato), ciascuna con:
-«Sei il Giurato <n>: <identità completa, con "cosa guarda per primo">. Standard di giudizio: <standard|severo>. Leggi soltanto: `<path>/00-fascicolo.md`, `<path>/01-accusa.md`, `<path>/02-difesa.md`[, `<path>/03-replica-accusa.md`, `<path>/04-replica-difesa.md`]. Scrivi il tuo verbale in `<path>/giuria/giurato-<nn>.md`.»
+### 5. Jury deliberation — all jurors in parallel
+In **a single message**, N Agent calls (one per juror), each with:
+«You are Juror <n>: <full identity, including what they look at first>. Standard of judgment: <standard|strict>. Read only: `<path>/00-case-file.md`, `<path>/01-prosecution.md`, `<path>/02-defense.md`[, `<path>/03-prosecution-rebuttal.md`, `<path>/04-defense-rebuttal.md`]. Write your record to `<path>/jury/juror-<nn>.md`.»
 
-Raccogli le righe di voto restituite. Se un giurato fallisce o non scrive il file, rilancialo una volta; se fallisce ancora, annotalo in `giuria.md` e prosegui (il giudice conterà i voti validi e applicherà i 2/3 su quelli).
+Collect the vote lines they return. If a juror fails or does not write its file, relaunch it once; if it fails again, note it in `jury.md` and go on (the judge counts the valid votes and applies 2/3 to those).
 
-### 6. Sentenza
-Una chiamata Agent al giudice: «Cartella del processo: `<path>`. Leggi tutti gli atti e il verdetto della giuria e scrivi la sentenza in `<path>/99-sentenza.md`.»
+### 6. Judgment
+One Agent call to the judge: «Trial folder: `<path>`. Read the whole record and the jury's verdict and write the judgment to `<path>/99-verdict.md`.»
 
-### 7. Lettura in aula
-Leggi `99-sentenza.md` e presenta all'utente:
-1. il **dispositivo** e il conteggio dei voti;
-2. la sintesi;
-3. la tabella delle **prescrizioni**;
-4. una riga per ogni giurato (`n — mestiere — voto — certezza`);
-5. il percorso della cartella con gli atti completi.
+### 7. Reading in open court
+Read `99-verdict.md` and present to the user, in the language of the trial:
+1. the **disposition** and the vote count;
+2. the summary;
+3. the table of **orders** (improvements);
+4. one line per juror (`n — trade — vote — certainty`);
+5. the path of the folder with the full record.
 
-Non aggiungere tue opinioni sul merito: la sentenza è del tribunale.
+Add no opinions of your own on the merits: the judgment belongs to the court.
 
-## Note
-- Non mostrare all'utente il testo integrale di arringhe e verbali se non lo chiede: sono negli atti.
-- Se l'utente vuole un **appello** dopo aver applicato le prescrizioni, apri un nuovo processo con cartella `<slug>-appello-<n>` e aggiungi al fascicolo una sezione "Precedente" con il percorso della sentenza di primo grado e cosa è cambiato.
+## Notes
+- Do not show the user the full text of statements and juror records unless asked: they are in the record.
+- If the user wants an **appeal** after applying the orders, open a new trial in a folder `<slug>-appeal-<n>` and add a "Prior judgment" section to the case file with the path of the first judgment and what has changed.
