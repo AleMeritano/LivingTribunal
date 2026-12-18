@@ -156,8 +156,14 @@ Issues with ideas and bug reports are welcome. This is a personal project, so pu
 
 MIT
 
+## About the name
+
+The name is a tribute to the Living Tribunal, the cosmic judge of Marvel Comics. LivingTribunal is an independent open-source project: it is not affiliated with, endorsed or sponsored by Marvel or The Walt Disney Company. "Living Tribunal" and all related characters are the property of their respective owners. The logo is an original drawing and does not depict the character.
+
 ---
 
 ### Italiano
 
 LivingTribunal mette sotto processo un'idea, una proposta o un lavoro fatto: giudice Opus, accusa e difesa Sonnet, giuria di 12 giurati Haiku (6 nel rito breve `--rapido`): di default cittadini con mestieri lontani dal tema, oppure con `--esperti` professionisti del settore (sviluppatori per una scelta software, designer e marketing per l'estetica di un sito). Servono i 2/3 della giuria per ribaltare la presunzione ("oltre ogni ragionevole dubbio"); il giudice scrive sempre una sentenza motivata e le prescrizioni di miglioramento. Il processo si svolge nella lingua in cui scrivi; le opzioni `--giuria`, `--esperti`, `--severo`, `--rapido` e `--senza-testimone` funzionano come `--jury`, `--expert`, `--strict`, `--quick` e `--no-witness`. Di default gli avvocati possono chiamarti al banco dei testimoni per farti domande di fatto, e la giuria può riaprire l'udienza una volta quando ha dubbi che solo tu puoi chiarire (anche sulle tue intenzioni), persino con un verdetto unanime; con `--senza-testimone` (o `--rapido`) il processo va avanti senza fermarsi.
+
+Il nome è un omaggio al Living Tribunal, il giudice cosmico dei fumetti Marvel; LivingTribunal è un progetto indipendente, non affiliato né approvato da Marvel o da The Walt Disney Company.
