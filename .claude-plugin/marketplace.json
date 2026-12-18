@@ -1,5 +1,6 @@
 {
   "name": "living-tribunal",
+  "description": "LivingTribunal: put your ideas and your work on trial before a multi-agent court of Claude subagents.",
   "owner": {
     "name": "AleMeritano"
   },

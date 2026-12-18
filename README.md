@@ -108,6 +108,15 @@ Estimates for a typical trial (a 1-2 page idea or an average PR), at API list pr
 - The **witness stand** costs almost nothing: your answers are a few hundred tokens of extra reading. A reopened hearing re-runs only the jury (Haiku), so a few cents.
 - On a Pro/Max plan you don't pay per token but draw from your usage limit: roughly what 15-30 minutes of coding with Opus uses. Exact limits are not public; check your actual usage after your first trial.
 
+## What it runs, reads and sends
+
+LivingTribunal is made only of instructions (Markdown): it ships no scripts, no MCP servers, no hooks and no binaries, and it does not change any setting.
+- **Writes** the record of each trial to `.tribunal/<date>-<case>/` in your working directory, and nothing else.
+- **Reads** the files you put on trial (the prosecutor and the defense read and search the paths in the case file; expert jurors may open them too). Jurors and the judge otherwise read only the trial folder.
+- **Web**: the prosecutor and the defense may run web searches and fetch pages (at most about 10 lookups each) to find precedents and data, and cite the URLs. What they send is the search query, derived from the case.
+- **Models**: every role runs as a Claude subagent in your own session (Opus, Sonnet, Haiku), under your account and its usual data terms. Nothing is sent to any other service.
+- **You** are asked questions only on the witness stand, and can always decline.
+
 ## Similar projects
 
 The courtroom format for testing ideas has occurred to more than one person. If LivingTribunal isn't what you need, have a look at [**court-skill**](https://github.com/alexyc9381/court-skill) by Alex Chen — a jury of 12 Claudes with a prosecutor, a defense and a judge; Python bookkeeping and tests.
@@ -126,7 +135,7 @@ What LivingTribunal focuses on:
 .claude-plugin/
   plugin.json            plugin manifest
   marketplace.json       lets Claude Code install it from GitHub
-logo.svg, logo.png       plugin icon (scales with a sprout)
+logo.svg, logo.png       plugin icon (cosmic scales)
 agents/
   tribunal-judge.md      Opus
   tribunal-prosecutor.md Sonnet
