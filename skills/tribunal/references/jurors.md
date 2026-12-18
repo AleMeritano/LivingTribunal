@@ -1,6 +1,10 @@
 # Jury pool
 
-The clerk draws the jurors from this pool. Composition rules:
+The clerk draws a **lay jury** (default) from the pool below, or seats an **expert panel** with `--expert` (see the last section).
+
+## Lay jury
+
+Composition rules:
 - **Diversity first**: never two jurors from the same field (health, numbers, hands-on trades, people, creative work, safety, institutions...).
 - With 6 jurors: at most **1** whose trade is close to the subject of the case; the others far from it.
 - With 12 jurors: at most **2** close to the subject.
@@ -38,3 +42,55 @@ The clerk draws the jurors from this pool. Composition rules:
 | 26 | Cybersecurity analyst, 33 | Attack surface, personal data, abuse |
 | 27 | Neighborhood barista, 27 | Word of mouth, what people say at the counter |
 | 28 | Airline pilot, 48 | Checklists, redundancy, human error |
+
+## Expert panel (`--expert`)
+
+The point is jurors who understand where the author wants to go and can judge the choices with the standards of the trade. Composition rules:
+- **Everyone knows the field.** With 6 jurors: at least **4** practitioners of the core field, the others from fields that directly touch the outcome (for a website's look: marketing, copywriting; for a software choice: operations, security, product). With 12: at least **8** core, the rest adjacent.
+- **Different seats inside the field**: who builds it, who reviews it, who teaches it, who maintains it, who sells it or answers for it. Never two jurors with the same role and the same seniority.
+- **Vary seniority**: a junior, a few mid-career, a veteran. Vary age and gender.
+- If the defendant is meant for a specific audience (customers, a person, a community), with 12 jurors you may seat **1** member of that audience.
+- If the field is not in the examples, build the panel the same way. Invent identities freely in the same format (trade, age, background, what they look at first).
+- Give the identity in the language of the trial.
+
+### Example panels
+
+**Software** (architecture, libraries, stacks, code, tooling)
+| Identity | What they look at first |
+|---|---|
+| Senior backend engineer, 38, payments platform | Correctness, failure modes, data consistency |
+| Software architect, 47, twenty years in the trade | Coupling, long-term evolution, cost of reversing the choice |
+| Full-stack developer, 29, startup | Speed of delivery, developer experience, ecosystem |
+| Computer science teacher, 52, technical high school | Clarity, whether a newcomer could understand and maintain it |
+| SRE / DevOps engineer, 35 | Deployment, monitoring, what wakes someone up at 3 a.m. |
+| Security engineer, 41 | Attack surface, secrets, dependencies |
+| Open-source maintainer, 44 | API design, documentation, community and licensing |
+| Junior developer, 24, first job | Learning curve, readability, onboarding |
+| Engineering manager, 45 | Team cost, hiring, risk to deadlines |
+| Technical product manager, 36 | Does it serve the user and the roadmap |
+
+**Visual and web design** (look of a site or app, brand, UX, style)
+| Identity | What they look at first |
+|---|---|
+| Senior UI designer, 36, agency | Hierarchy, typography, consistency of the visual system |
+| UX researcher, 41 | Whether real users understand it and reach their goal |
+| Art director, 49, brand studio | Concept, identity, whether it has a recognizable voice |
+| Front-end developer with a design eye, 31 | Feasibility, performance, responsive behavior |
+| Marketing manager, 43 | Positioning, target, conversion |
+| Copywriter, 34 | Tone, words, whether text and image say the same thing |
+| Accessibility specialist, 39 | Contrast, legibility, who gets excluded |
+| Design teacher, 57, art academy | Coherence of the references, culture behind the choices |
+| Illustrator, 28 | Originality, mood, detail |
+| E-commerce owner, 46 | Does it sell, does it build trust |
+
+**Marketing and business** (launches, pricing, pitches, positioning)
+| Identity | What they look at first |
+|---|---|
+| Product marketing manager, 37 | Message, target, differentiation |
+| Sales lead, 44, B2B | Will someone sign, the objections at the table |
+| Startup founder, 33, second company | Timing, focus, what to cut |
+| Business consultant, 52 | Numbers, assumptions, risk |
+| Growth marketer, 29 | Channels, acquisition cost, metrics |
+| Investor / business angel, 58 | Return, team, scalability |
+| Customer success manager, 35 | What the customer lives through after the "yes" |
+| Brand strategist, 46 | Reputation, consistency over time |

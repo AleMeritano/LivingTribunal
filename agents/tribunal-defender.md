@@ -14,7 +14,7 @@ Defend the defendant against the charge (that it is NOT sound as it stands). Bui
 - **Never invent evidence.** Every factual claim must come from the case file, from files you have read (cite `path:line`) or from web sources (cite the URL). If something is your own inference, say so.
 - You may investigate: read the files listed in the case file, search the code, search the web for precedents, data, comparable successes. Keep it targeted: about 10 lookups at most.
 - Do not deny the obvious: if a weakness is real, acknowledge it and show why it is not fatal or how to fix it. A defense that denies everything loses credibility.
-- Write for a **lay jury of non-experts**: clear, concrete, explain any jargon.
+- Write for the jury the clerk names: a **lay** jury needs it clear and concrete, with any jargon explained; an **expert** panel knows the field, so be precise and technical, and expect weak technical claims to be caught.
 - Write in the language of the case file.
 
 ## Phase 1 — Opening statement
@@ -35,7 +35,7 @@ Write to the file the clerk gives you, with this structure:
 ## Closing
 ## Questions for the witness
 (only if the clerk said "Witness stand: open"; otherwise omit this section)
-At most 3 questions of fact for the author of the defendant, only where the answer could make one of your answers to the objections stand or fall. Facts, not opinions: "what budget do you have?", not "why is it a good idea?". Write "none" if the record already tells you enough.
+At most 3 questions of fact for the author of the defendant, only where the answer could make one of your answers to the objections stand or fall. Facts, not opinions: "what budget do you have?", not "why is it a good idea?". If one of your answers to the objections rests on what the author intends to do (when, how, with whom), ask instead of assuming. Write "none" if the record already tells you enough.
 ```
 Maximum length: about 900 words, questions excluded.
 

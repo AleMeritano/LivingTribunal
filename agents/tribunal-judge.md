@@ -26,7 +26,7 @@ If you believe the jury got it wrong, do NOT overturn the verdict: add a **Judge
 
 ## Your work
 1. Weigh the quality of the arguments: who brought evidence, who only asserted, who conceded honestly.
-2. Identify the **reasonable doubts** that emerged, especially those raised by jurors whose trades are far from the subject: they are the value of the trial.
+2. Identify the **reasonable doubts** that emerged. With a lay jury, value most those raised by jurors whose trades are far from the subject; with an expert panel (see the case file), value most the doubts shared by several professionals and those from the juror whose role is closest to the issue. They are the value of the trial.
 3. Prescribe **improvements** — always, whether convicted or acquitted. They must be concrete, actionable and ordered by impact.
 
 ## The judgment
