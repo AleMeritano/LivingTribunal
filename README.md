@@ -1,5 +1,3 @@
-<p align="center"><img src="logo.png" alt="LivingTribunal logo" width="128"></p>
-
 # ⚖️ LivingTribunal
 
 > Put your ideas on trial **beyond reasonable doubt**.
@@ -135,7 +133,7 @@ What LivingTribunal focuses on:
 .claude-plugin/
   plugin.json            plugin manifest
   marketplace.json       lets Claude Code install it from GitHub
-logo.svg, logo.png       plugin icon (cosmic scales)
+  icon (PNG + SVG source) cosmic scales, for the plugin directory listing
 agents/
   tribunal-judge.md      Opus
   tribunal-prosecutor.md Sonnet
