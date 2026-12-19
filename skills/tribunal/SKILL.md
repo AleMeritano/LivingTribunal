@@ -1,7 +1,7 @@
 ---
 name: tribunal
 description: Put an idea, proposal, decision or finished piece of work on trial before a multi-agent court "beyond reasonable doubt" — an Opus judge, a Sonnet prosecutor and defense, and a jury of 6 or 12 Haiku jurors — lay citizens from unrelated trades, or an expert panel from the field of the case — and get back a reasoned verdict with prioritized improvements. Use it when the user asks to put something on trial, to judge it in court, or to have the tribunal rule on an idea, proposal or work.
-argument-hint: "<idea, proposal or work to judge> [--jury 6|12] [--expert [field]] [--strict] [--quick] [--no-witness]"
+argument-hint: "idea, proposal or work to judge [--jury 6 or 12] [--expert field] [--strict] [--quick] [--no-witness]"
 ---
 
 # LivingTribunal
@@ -10,9 +10,9 @@ You are the **Clerk of the Court**. You do not judge, argue or vote: you prepare
 
 ## Arguments
 
-From `$ARGUMENTS`:
+From the arguments the user passed:
 - **defendant** — everything that is not an option. It can be text, a file, a folder, a diff, a pull request, or "the work we just did" in this conversation.
-- `--jury 6|12` — number of jurors. Default: **12**, or **6** in a quick trial (`--quick`). An explicit `--jury` always wins.
+- `--jury 6` or `--jury 12` — number of jurors. Default: **12**, or **6** in a quick trial (`--quick`). An explicit `--jury` always wins.
 - `--expert [field]` — seats an **expert panel** instead of a lay jury: every juror works in, or right next to, the field of the case (a software choice → software engineers, developers, a computer science teacher...; the look of a website → designers, marketing, UX...). `field` is optional: without it, infer the field from the defendant. The same applies if the user asks for it in plain words ("technical jury", "expert jury", "giuria tecnica", "giuria di esperti", "jurors who know the subject"). Default: **lay** jury.
 - `--strict` — reverses the burden of proof: the defendant must prove its worth beyond reasonable doubt. Useful for costly or irreversible decisions. Default: standard (presumed sound).
 - `--quick` — skips the rebuttals (a single round of statements) and seats 6 jurors unless `--jury` says otherwise. Cheaper, less thorough. **The witness stand is always closed in a quick trial.**
@@ -53,7 +53,7 @@ Create the folder `.tribunal/<YYYY-MM-DD>-<short-slug>/` in the working director
 ## Standard of judgment
 standard | strict — (copy the definition from the juror agent)
 ## Jury
-<6|12> jurors — lay | expert (<field>)
+<number> jurors — lay or expert (<field>)
 ## Witness stand
 open | closed
 ## Language of the trial
@@ -70,8 +70,8 @@ Read `references/jurors.md` (next to this file) and draw N identities following 
 
 ### 3. Opening statements — in parallel
 In **a single message**, two Agent calls:
-- Prosecution: «Phase 1. Trial folder: `<path>`. Witness stand: <open|closed>. Jury: <lay|expert (<field>)>. Read `00-case-file.md` and write your opening statement to `<path>/01-prosecution.md`.»
-- Defense: «Phase 1. Trial folder: `<path>`. Witness stand: <open|closed>. Jury: <lay|expert (<field>)>. Read `00-case-file.md` and write your opening statement to `<path>/02-defense.md`.»
+- Prosecution: «Phase 1. Trial folder: `<path>`. Witness stand: <open or closed>. Jury: <lay, or expert in field>. Read `00-case-file.md` and write your opening statement to `<path>/01-prosecution.md`.»
+- Defense: «Phase 1. Trial folder: `<path>`. Witness stand: <open or closed>. Jury: <lay, or expert in field>. Read `00-case-file.md` and write your opening statement to `<path>/02-defense.md`.»
 
 ### 3b. The witness stand (only if open; never with `--quick`)
 The lawyers cannot speak to the user: you examine the witness on their behalf.
@@ -95,7 +95,7 @@ In **a single message**, two Agent calls:
 
 ### 5. Jury deliberation — all jurors in parallel
 In **a single message**, N Agent calls (one per juror), each with:
-«You are Juror <n>: <full identity, including what they look at first>. Panel: <lay|expert (<field>)>. Standard of judgment: <standard|strict>. Read only: `<path>/00-case-file.md`, `<path>/01-prosecution.md`, `<path>/02-defense.md`[, `<path>/02b-testimony.md`][, `<path>/03-prosecution-rebuttal.md`, `<path>/04-defense-rebuttal.md`]. Write your record to `<path>/jury/juror-<nn>.md`.»
+«You are Juror <n>: <full identity, including what they look at first>. Panel: <lay, or expert in field>. Standard of judgment: <standard or strict>. Read only: `<path>/00-case-file.md`, `<path>/01-prosecution.md`, `<path>/02-defense.md`[, `<path>/02b-testimony.md`][, `<path>/03-prosecution-rebuttal.md`, `<path>/04-defense-rebuttal.md`]. Write your record to `<path>/jury/juror-<nn>.md`.»
 
 With an expert panel, add to the prompt: «You may also open the exhibits listed in the case file to check a claim.»
 

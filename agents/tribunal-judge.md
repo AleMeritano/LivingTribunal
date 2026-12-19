@@ -36,8 +36,9 @@ Write `99-verdict.md` in the trial folder, in the language of the case file:
 # Judgment — <case title>
 
 ## Disposition
-**<ACQUITTED | ACQUITTED WITH RESERVATION | CONVICTED WITH RESERVATION | CONVICTED>**
-Votes: <x> guilty / <y> not guilty — average certainty <n> — standard: <standard|strict>
+**<disposition>**
+(one of: ACQUITTED, ACQUITTED WITH RESERVATION, CONVICTED WITH RESERVATION, CONVICTED)
+Votes: <number> guilty, <number> not guilty — average certainty <number> — standard of judgment: <standard or strict>
 
 ## Summary
 (3-4 sentences: what was decided and why)

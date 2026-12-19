@@ -49,14 +49,7 @@ case file ──▶ prosecution ∥ defense ──▶ witness ──▶ rebuttal
 
 ## Install
 
-In Claude Code:
-
-```
-/plugin marketplace add AleMeritano/LivingTribunal
-/plugin install living-tribunal@living-tribunal
-```
-
-Restart the session afterwards so the skill and agents are loaded.
+Install LivingTribunal from the Claude plugin directory. Start a new session afterwards so the skill and agents are loaded.
 
 ## Use
 
@@ -74,7 +67,7 @@ Or in plain words: *"put this idea on trial"*. The trial runs in the language yo
 
 | Option | Italian alias | Effect |
 |---|---|---|
-| `--jury 6\|12` | `--giuria` | Number of jurors (default 12; 6 with `--quick`) |
+| `--jury 6` or `12` | `--giuria` | Number of jurors (default 12; 6 with `--quick`) |
 | `--expert [field]` | `--esperti` | Expert panel from the field of the case instead of a lay jury |
 | `--strict` | `--severo` | Burden of proof on the defendant |
 | `--quick` | `--rapido` | No rebuttals, no witness, 6 jurors: a single round of statements |
