@@ -35,7 +35,7 @@ Use the Agent tool with these `subagent_type` values and **always** pass `model`
 | Juror | `living-tribunal:tribunal-juror` | `haiku` |
 | Judge | `living-tribunal:tribunal-judge` | `opus` |
 
-If the `living-tribunal:` names do not exist (manual install), use the names without the prefix (e.g. `tribunal-judge`).
+If the `living-tribunal:` names do not exist, use the names without the prefix (e.g. `tribunal-judge`).
 
 ## Procedure
 

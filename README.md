@@ -47,10 +47,6 @@ case file ──▶ prosecution ∥ defense ──▶ witness ──▶ rebuttal
 - **standard** (default) — the idea is presumed sound; to convict it, the prosecution must convince 2/3 of the jury beyond reasonable doubt.
 - **`--strict`** — the burden is reversed: the idea must prove its worth. Use it for costly or irreversible decisions.
 
-## Install
-
-Install LivingTribunal from the Claude plugin directory. Start a new session afterwards so the skill and agents are loaded.
-
 ## Use
 
 ```
@@ -125,7 +121,7 @@ What LivingTribunal focuses on:
 ```
 .claude-plugin/
   plugin.json            plugin manifest
-  marketplace.json       lets Claude Code install it from GitHub
+  marketplace.json       marketplace manifest
   icon (PNG + SVG source) cosmic scales, for the plugin directory listing
 agents/
   tribunal-judge.md      Opus
